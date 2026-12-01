@@ -1,0 +1,292 @@
+/* Pages: home, setup and the settings dialog. */
+/* Home */
+.welcome {
+  max-width: 56rem;
+}
+.palette {
+  position: relative;
+}
+.palette-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0.45rem 0.5rem 0.45rem 1rem;
+  background: var(--editor);
+  box-shadow: var(--shadow);
+}
+.palette-box:focus-within {
+  border-color: var(--accent);
+}
+.palette-box .prompt {
+  font: 700 1.1rem var(--font-mono);
+  color: var(--accent);
+}
+.palette-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 1.15rem;
+  padding-block: 0.45rem;
+}
+.sugg {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--editor);
+  box-shadow: var(--shadow);
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 4;
+}
+.sugg li button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 0;
+  background: none;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.sugg li button:hover,
+.sugg li button[aria-selected="true"] {
+  background: var(--select);
+}
+.sugg .kind {
+  margin-left: auto;
+  font: 0.75rem var(--font-mono);
+  color: var(--faint);
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.5rem;
+}
+.lang-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--editor);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+.lang-card:hover {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+.lang-card .n {
+  font-weight: 600;
+  font-size: 0.95rem;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lang-card .x {
+  font: 0.72rem var(--font-mono);
+  color: var(--faint);
+}
+.lang-card .full {
+  font: 700 0.62rem var(--font-mono);
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 0.25rem;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  counter-reset: s;
+}
+.steps li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.8rem 0.9rem;
+  background: var(--panel);
+  font-size: 0.92rem;
+  color: var(--muted);
+  counter-increment: s;
+}
+.steps li::before {
+  content: "0" counter(s);
+  display: block;
+  font: 700 0.8rem var(--font-mono);
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+.steps li b {
+  color: var(--ink);
+  display: block;
+}
+
+/* Setup (settings-editor look) */
+.cfg {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cfg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--editor);
+}
+.cfg-row:last-child {
+  border-bottom: 0;
+}
+.cfg-row .k {
+  font-weight: 600;
+}
+.cfg-row .k small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.15rem;
+}
+.cfg-row .k code {
+  font: 0.78rem var(--font-mono);
+  color: var(--hl-fn);
+  display: block;
+  margin-bottom: 0.1rem;
+}
+.choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.choice label {
+  display: grid;
+  gap: 0.1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+}
+.choice label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--select);
+}
+.choice label:has(input:focus-visible),
+.seg label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.choice input,
+.seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.choice strong {
+  font-size: 0.95rem;
+}
+.choice span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+}
+.seg label {
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+  border-right: 1px solid var(--line);
+}
+.seg label:last-child {
+  border-right: 0;
+}
+.seg label:has(input:checked) {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+select,
+.text-input,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  background: var(--editor);
+  max-width: 100%;
+}
+select {
+  min-width: 14rem;
+}
+.hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Settings dialog */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+    max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: rgb(10 12 20 / 0.45);
+}
+.dialog {
+  width: min(34rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--editor);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem 0.8rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.dialog-head h2 {
+  font: 700 1.05rem var(--font-ui);
+  flex: 1;
+}
+.dialog .cfg {
+  border: 0;
+  border-radius: 0;
+}
+.dialog .cfg-row {
+  grid-template-columns: minmax(0, 1fr);
+}

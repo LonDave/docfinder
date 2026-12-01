@@ -1,0 +1,88 @@
+/* Design tokens: colours, fonts and shadows for the light and dark themes. */
+:root {
+  --title: #e8eaf0;
+  --side: #f2f3f7;
+  --editor: #ffffff;
+  --panel: #f7f8fb;
+  --hover: #e6e9f1;
+  --select: #dbe6ff;
+  --line: #dadde6;
+  --ink: #1b1f2b;
+  --muted: #5d6478;
+  --faint: #8a90a2;
+  --accent: #2160e8;
+  --accent-ink: #ffffff;
+  --status: #2160e8;
+  --status-ink: #ffffff;
+  --ok: #1a8a54;
+  --warn: #b5560c;
+  --code-bg: #f5f6fa;
+  --gutter: #a3a9ba;
+  --hl-key: #a626a4;
+  --hl-str: #2e7d32;
+  --hl-num: #b5560c;
+  --hl-com: #8a90a2;
+  --hl-fn: #2160e8;
+  --hl-type: #b8860b;
+  --shadow: 0 12px 40px rgb(20 24 40 / 0.18);
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --title: #101219;
+    --side: #161922;
+    --editor: #1b1e28;
+    --panel: #20242f;
+    --hover: #262b38;
+    --select: #243457;
+    --line: #2b3040;
+    --ink: #e3e6ee;
+    --muted: #a2a9bc;
+    --faint: #737b91;
+    --accent: #6ea2ff;
+    --accent-ink: #0f1320;
+    --status: #2f5fd0;
+    --status-ink: #ffffff;
+    --ok: #4cc38a;
+    --warn: #f0a060;
+    --code-bg: #151821;
+    --gutter: #4d5468;
+    --hl-key: #c792ea;
+    --hl-str: #a5d68a;
+    --hl-num: #f5a76c;
+    --hl-com: #6f7893;
+    --hl-fn: #82b4ff;
+    --hl-type: #ffcb6b;
+    --shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --title: #101219;
+  --side: #161922;
+  --editor: #1b1e28;
+  --panel: #20242f;
+  --hover: #262b38;
+  --select: #243457;
+  --line: #2b3040;
+  --ink: #e3e6ee;
+  --muted: #a2a9bc;
+  --faint: #737b91;
+  --accent: #6ea2ff;
+  --accent-ink: #0f1320;
+  --status: #2f5fd0;
+  --status-ink: #ffffff;
+  --ok: #4cc38a;
+  --warn: #f0a060;
+  --code-bg: #151821;
+  --gutter: #4d5468;
+  --hl-key: #c792ea;
+  --hl-str: #a5d68a;
+  --hl-num: #f5a76c;
+  --hl-com: #6f7893;
+  --hl-fn: #82b4ff;
+  --hl-type: #ffcb6b;
+  --shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}

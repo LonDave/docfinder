@@ -1,0 +1,4 @@
+# Files the operating system creates by itself
+.DS_Store
+Thumbs.db
+desktop.ini
