@@ -17,7 +17,8 @@ function homeSidebar() {
           )
           .join("")
       : `<div class="ex-empty">${esc(empty)}</div>`;
-  const main = CATALOG.filter((x) => FULL.includes(x.i) || PLANNED.includes(x.i));
+  // Languages only: React, Angular, Node.js and Express are listed under frameworks
+  const main = CATALOG.filter((x) => x.k === "l" && (FULL.includes(x.i) || PLANNED.includes(x.i)));
   const frameworks = CATALOG.filter((x) => x.k === "f").slice(0, 12);
   return `<div class="ex-head">${esc(l.favs)}</div>${list(entries(favorites()), l.noFavs)}
     <div class="ex-head">${esc(l.recent)}</div>${list(entries(recent()), l.noRecent)}

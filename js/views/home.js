@@ -10,7 +10,8 @@ const suggestions = { items: [], active: -1 };
 
 export function renderHome(app) {
   const l = t();
-  const main = CATALOG.filter((e) => FULL.includes(e.i) || PLANNED.includes(e.i));
+  // Languages only: React, Angular, Node.js and Express are listed under frameworks
+  const main = CATALOG.filter((e) => e.k === "l" && (FULL.includes(e.i) || PLANNED.includes(e.i)));
   const frameworks = CATALOG.filter((e) => e.k === "f").slice(0, 16);
   suggestions.items = [];
   suggestions.active = -1;

@@ -196,6 +196,16 @@ details.sol[open] > summary {
   color: var(--faint);
   font-size: 0.85rem;
 }
+/* Buttons styled as links open a page of the path, not an external site */
+button.link::after {
+  content: "→";
+}
+/* On phones the label wraps instead of being cut ("Esempio su Rosetta…") */
+@media (max-width: 520px) {
+  .link .t {
+    white-space: normal;
+  }
+}
 .res-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
