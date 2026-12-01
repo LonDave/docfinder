@@ -1,0 +1,91 @@
+/* Phone and tablet layout. Loaded last, so these rules win over the base rules of every other file. */
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(19rem, 85vw);
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+    box-shadow: var(--shadow);
+  }
+  .shell.side-open .sidebar {
+    transform: none;
+  }
+  .shell.side-open .side-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    background: rgb(10 12 20 / 0.4);
+  }
+  .cols,
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cfg-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .statusbar .wide {
+    display: none;
+  }
+}
+@media (min-width: 861px) {
+  #side-toggle {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .search-btn .label,
+  .crumbs {
+    display: none;
+  }
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .modes {
+    margin-left: 0;
+  }
+  .tabbar {
+    flex-wrap: wrap;
+  }
+  .ftab {
+    flex: 1;
+  }
+  .statusbar {
+    gap: 0.7rem;
+  }
+  .statusbar .narrow {
+    display: none;
+  }
+  /* Language cards: name on the first line, badge or extension below, so names are never cut */
+  .lang-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lang-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.5rem;
+    row-gap: 0.15rem;
+  }
+  .lang-card .n {
+    white-space: normal;
+  }
+  .lang-card .x,
+  .lang-card .full {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

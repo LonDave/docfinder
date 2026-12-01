@@ -32,7 +32,7 @@ export function renderChrome() {
   const known = o.known ? BY_ID[o.known] : null;
   status.innerHTML = [
     `<span class="item">${dot(e)}${esc(e.n)}</span>`,
-    `<span class="item">${esc(l.levels[o.level])}</span>`,
+    `<span class="item narrow">${esc(l.levels[o.level])}</span>`,
     o.version ? `<span class="item wide">v${esc(o.version)}</span>` : "",
     known ? `<span class="item wide">⇄ ${esc(known.n)}</span>` : "",
     `<span class="item">✓ ${count}/${all.length} ${esc(l.stDone)}</span>`,

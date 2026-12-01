@@ -1,11 +1,12 @@
 // DocFinder service worker: keeps the app working offline.
-// The build replaces 202612012252 and [
+// The build replaces 202612012305 and [
   "./",
   "css/base.css",
   "css/components.css",
   "css/layout.css",
   "css/module.css",
   "css/pages.css",
+  "css/responsive.css",
   "css/tokens.css",
   "index.html",
   "js/core/library.js",
