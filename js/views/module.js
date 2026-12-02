@@ -1,6 +1,7 @@
 // One module of the path: built-in content (explanation, example, exercises) or a guided list of topics and links.
 import { BY_ID } from "../data/catalog.js";
 import { esc, host } from "../lib/dom.js";
+import { inline, markdown } from "../lib/markdown.js";
 import { compareVersions } from "../lib/version.js";
 import { progress } from "../core/library.js";
 import { cachedContent, fileName, modules, moduleContent, moduleTitle, reviewUntil } from "../core/path.js";
@@ -68,21 +69,26 @@ function exercisesHTML(m, mc, lang) {
   const l = t();
   const done = progress(state.entry.i);
   const list = exercisesFor(mc);
-  if (!list.length) return `<p class="hint">${esc(l.noExercises)}</p>`;
-  return `<div class="exs">${list
-    .map((x) => {
-      const key = `${m.id}#${x.i}`;
-      const on = !!done[key];
-      return `<div class="ex ${on ? "done" : ""}">
+  if (!list.length)
+    return `<p class="hint">${esc((mc.exercises || []).length ? l.noExercises : l.noExercisesHere)}</p>`;
+  const preface = mc.exPre ? `<div class="md">${markdown(tx(mc.exPre), mdCode(lang))}</div>` : "";
+  return (
+    preface +
+    `<div class="exs">${list
+      .map((x) => {
+        const key = `${m.id}#${x.i}`;
+        const on = !!done[key];
+        return `<div class="ex ${on ? "done" : ""}">
         <div class="ex-top">
           <span class="lvl" title="${x.d}/3"><b>${"●".repeat(x.d)}${"○".repeat(3 - x.d)}</b></span>
-          <p>${esc(tx(x.q))}</p>
+          ${x.md ? `<div class="md ex-q">${markdown(tx(x.q), mdCode(lang))}</div>` : `<p>${esc(tx(x.q))}</p>`}
           <label class="tick"><input type="checkbox" data-done="${esc(key)}" ${on ? "checked" : ""}> ${esc(l.done)}</label>
         </div>
-        <details class="sol"><summary>${esc(l.solution)}</summary>${codeBlock(x.sol, lang)}</details>
+        <details class="sol"><summary>${esc(l.solution)}</summary>${x.md ? `<div class="md">${markdown(tx(x.sol), mdCode(lang))}</div>` : codeBlock(x.sol, lang)}</details>
       </div>`;
-    })
-    .join("")}</div>`;
+      })
+      .join("")}</div>`
+  );
 }
 
 /** Example code, side by side with the same code in the known language when available. */
@@ -103,10 +109,48 @@ function exampleHTML(m, mc, lang) {
   return codeBlock(mc.code, lang, label) + rosetta;
 }
 
+/** Code blocks inside Markdown: the fence language, or the path language when the fence has none. */
+const mdCode = (lang) => (code, fence) =>
+  codeBlock(code, highlightLang(fence === "ts" ? "typescript" : fence) || (fence ? "" : lang));
+
+/** The chapter sections (Markdown), optionally only those with code. */
+function sectionsHTML(mc, lang, onlyWithCode = false) {
+  return mc.sections
+    .filter((s) => !onlyWithCode || tx(s.md).includes("```"))
+    .map((s) => {
+      const title = tx(s.t);
+      return `<section class="sec md-sec">${title ? `<h2 class="md-title">${inline(title)}</h2>` : ""}<div class="md">${markdown(tx(s.md), mdCode(lang))}</div></section>`;
+    })
+    .join("");
+}
+
+/** A chapter-based module: goal, numbered sections, exercises, official docs. */
+function chapterBody(m, mc, lang) {
+  const l = t();
+  const goal = `<div class="callout goal"><p>${inline(tx(mc.explain))}</p></div>`;
+  const exercises = section(l.secExercises, exercisesHTML(m, mc, lang));
+  const docs = mc.docs?.length
+    ? section(l.secDocs, `<div class="links">${mc.docs.map(([label, url]) => linkItem(tx(label), url)).join("")}</div>`)
+    : "";
+  switch (state.tab) {
+    case "examples":
+      return goal + sectionsHTML(mc, lang, true) + docs;
+    case "exercises":
+      return (
+        goal +
+        exercises +
+        `<details class="sol"><summary>${esc(l.secTheory)}</summary>${sectionsHTML(mc, lang)}</details>`
+      );
+    default:
+      return goal + sectionsHTML(mc, lang) + (mc.exercises?.length ? exercises : "") + docs;
+  }
+}
+
 function builtInBody(m, mc) {
   const l = t();
   const e = state.entry;
   const lang = highlightLang(mc.hl || state.content?.hl || e.hl || e.i);
+  if (mc.sections) return versionNote(mc) + chapterBody(m, mc, lang);
   const note = versionNote(mc);
   const example = exampleHTML(m, mc, lang);
   const exercises = exercisesHTML(m, mc, lang);

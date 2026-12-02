@@ -1,6 +1,7 @@
 // Path view: mode bar plus the open file (overview, a module, reference or ask_claude).
 import { BY_ID, FULL } from "../data/catalog.js";
 import { esc } from "../lib/dom.js";
+import { markdown } from "../lib/markdown.js";
 import { progress } from "../core/library.js";
 import {
   currentFileName,
@@ -12,7 +13,7 @@ import {
   moduleTitle,
 } from "../core/path.js";
 import { prefs, state, t, tx } from "../core/state.js";
-import { dot, linkItem, section } from "../ui/components.js";
+import { codeBlock, dot, highlightLang, linkItem, section } from "../ui/components.js";
 import { guidedLinks, modulePage, pager } from "./module.js";
 
 /** Main external resources of an entry: docs, tutorial, Learn X, Exercism, roadmap.sh, DevDocs, Rosetta Code. */
@@ -27,12 +28,35 @@ function resourcesHTML(e) {
     e.dd && [r.dd, `https://devdocs.io/${e.dd}/`],
     e.rc && [r.rc, `https://rosettacode.org/wiki/Category:${e.rc}`],
   ].filter(Boolean);
+  // The path's own official references (from its guide): same card style, the host as subtitle
+  const seen = new Set(items.map(([, url]) => url.replace(/\/$/, "")));
+  for (const [title, url] of tx(state.content?.refs) || []) {
+    const key = url.replace(/\/$/, "");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    let host = url;
+    try {
+      host = new URL(url).hostname.replace(/^www\./, "");
+    } catch {
+      /* keep the full URL */
+    }
+    items.push([[title, host], url]);
+  }
   return `<div class="res-grid">${items
     .map(
       ([[title, desc], url]) =>
         `<a class="res" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(title)} ↗</b><span>${esc(desc)}</span></a>`,
     )
     .join("")}</div>`;
+}
+
+/** The path's own guide (how to study it, conventions, rules), when its chapters bring one. */
+function guideHTML() {
+  const guide = tx(state.content?.guide);
+  if (!guide) return "";
+  const lang = highlightLang(state.content.hl);
+  const code = (text, fence) => codeBlock(text, highlightLang(fence) || (fence ? "" : lang));
+  return section("// " + t().guideTitle.toLowerCase(), `<div class="md">${markdown(guide, code)}</div>`);
 }
 
 function readmePage() {
@@ -51,6 +75,7 @@ function readmePage() {
     .join("");
   return `<div class="sec"><div class="eyebrow">// ${esc(full ? l.fullPath : l.guidedPath)}</div><h1 class="h1">${esc(e.n)}: ${esc(l.readmeTitle.toLowerCase())}</h1></div>
     ${note}
+    ${guideHTML()}
     ${section("// " + l.resources.toLowerCase(), resourcesHTML(e))}
     ${section("// " + l.modulesList.toLowerCase(), `<div class="links">${list}</div>`)}
     ${pager(-1)}`;

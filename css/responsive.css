@@ -38,6 +38,12 @@
   .statusbar .wide {
     display: none;
   }
+  /* Touch targets: explorer rows at least ~40px tall */
+  .ex-item {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: 0.9rem;
+  }
 }
 @media (min-width: 861px) {
   #side-toggle {
@@ -69,6 +75,34 @@
   }
   .statusbar .narrow {
     display: none;
+  }
+  /* Wide chapter tables scroll sideways instead of squeezing every cell to a few letters */
+  .md-table th,
+  .md-table td {
+    min-width: 7.5rem;
+    padding: 0.45rem 0.6rem;
+  }
+  /* Exercises: difficulty and "Done" on one row, the question below at full width */
+  .ex {
+    padding: 0.8rem 0.85rem;
+  }
+  .ex-top {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 0.45rem;
+  }
+  .ex-top > .ex-q,
+  .ex-top > p {
+    order: 3;
+    flex-basis: 100%;
+  }
+  /* Code: a bit more room for the text on narrow screens */
+  .code pre {
+    padding: 0.7rem 0.75rem;
+    font-size: 0.82rem;
+  }
+  .callout {
+    padding: 0.65rem 0.8rem;
   }
   /* Language cards: name on the first line, badge or extension below, so names are never cut */
   .lang-grid {

@@ -2,6 +2,7 @@
 import { FULL } from "../data/catalog.js";
 import { colorOf } from "../data/colors.js";
 import { esc, host } from "../lib/dom.js";
+import { inline } from "../lib/markdown.js";
 import { prefs, t } from "../core/state.js";
 
 /** Coloured dot that identifies a language. */
@@ -47,4 +48,4 @@ export function explorerItem(attrs, label, { current = false, check, meta, cls =
 
 /** Bulleted list of a module's topics. */
 export const topicList = (m) =>
-  `<ul class="topics">${m[prefs.ui][1].map((topic) => `<li>${esc(topic)}</li>`).join("")}</ul>`;
+  `<ul class="topics">${m[prefs.ui][1].map((topic) => `<li>${inline(topic)}</li>`).join("")}</ul>`;

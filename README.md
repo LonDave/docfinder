@@ -21,6 +21,8 @@ _Type the name of a programming language or framework and get its documentation 
 
 Python, JavaScript, TypeScript, Java, SQL, PostgreSQL, MySQL, Node.js, Express, React, Angular.
 
+Il percorso **TypeScript** è un manuale completo in 14 capitoli (dalle basi a Node.js + Express, errori comuni e cheatsheet), in italiano e in inglese: ogni blocco di codice è verificato con `tsc` in modalità strict. Gli altri percorsi verranno portati allo stesso livello di dettaglio, uno alla volta.
+
 ### Percorsi guidati
 
 Per circa settanta altri linguaggi e framework, tra cui C, C++, C#, Go, Rust, PHP, Kotlin, Swift, Django, Vue e Spring Boot, ogni modulo elenca cosa imparare e porta alla parte giusta delle risorse gratuite: documentazione ufficiale, Learn X in Y minutes, Exercism, Rosetta Code, roadmap.sh e DevDocs.

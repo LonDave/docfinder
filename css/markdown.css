@@ -1,0 +1,137 @@
+/* Chapter content written in Markdown: sections, inline code, lists, tables and callouts (🧠 ⚠️ 🚩 💡 🐛 ✅ ❌). */
+.md {
+  display: grid;
+  gap: 0.8rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  min-width: 0;
+}
+.md > * {
+  margin: 0;
+  min-width: 0;
+}
+.md p {
+  max-width: 72ch;
+}
+.md a {
+  color: var(--accent);
+}
+.md hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.md-sec {
+  gap: 0.7rem;
+  scroll-margin-top: 5rem; /* jumps to a section stop below the sticky tab bar */
+}
+.md-title {
+  margin: 0;
+  font: 700 1.22rem/1.35 var(--font-ui);
+}
+.md-h {
+  margin: 0.4rem 0 0;
+  font: 700 1.04rem/1.4 var(--font-ui);
+}
+h4.md-h {
+  font-size: 0.96rem;
+  color: var(--muted);
+}
+.ic {
+  font: 0.88em var(--font-mono);
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+  overflow-wrap: break-word; /* breaks only identifiers longer than the line, never short words */
+}
+.md-table .ic {
+  white-space: nowrap; /* "any" split into "an / y" inside narrow cells */
+}
+.md-list {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.25rem;
+}
+.md-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Tables scroll sideways on small screens instead of squeezing the page */
+.md-table {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.md-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.md-table th,
+.md-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.md-table th {
+  background: var(--panel);
+  font-weight: 600;
+}
+.md-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Callouts: colour from the emoji the quote starts with */
+.callout {
+  --c: var(--muted);
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line));
+  border-left: 4px solid var(--c);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--c) 8%, var(--editor));
+}
+.callout > * {
+  margin: 0;
+}
+.callout.goal,
+.callout.tip {
+  --c: var(--accent);
+}
+.callout.key {
+  --c: #8b5cf6;
+}
+.callout.warn {
+  --c: var(--warn);
+}
+.callout.danger,
+.callout.bad {
+  --c: #d64545;
+}
+.callout.bug {
+  --c: #b7791f;
+}
+.callout.ok {
+  --c: var(--ok);
+}
+
+/* Exercises written in Markdown */
+.ex-q {
+  gap: 0.5rem;
+  font-size: 0.98rem;
+}
+.ex-q p {
+  max-width: none;
+}
