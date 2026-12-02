@@ -123,3 +123,36 @@
     justify-self: start;
   }
 }
+
+/* Touch screens: every control at least ~40-44px tall (WCAG 2.5.5 / platform guidelines);
+   mouse users keep the compact sizes. The "/" shortcut hint is useless without a keyboard. */
+@media (pointer: coarse) {
+  .icon-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .search-btn,
+  .btn {
+    min-height: 2.75rem;
+  }
+  .search-btn kbd {
+    display: none;
+  }
+  .mode {
+    min-height: 2.5rem;
+    padding-inline: 0.8rem;
+  }
+  .copy {
+    min-height: 2rem;
+    padding: 0.25rem 0.75rem;
+  }
+  .tick {
+    min-height: 2.5rem;
+  }
+  details > summary {
+    padding-block: 0.55rem;
+  }
+  .link {
+    min-height: 2.75rem;
+  }
+}

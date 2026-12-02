@@ -43,7 +43,9 @@ h4.md-h {
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 0.05em 0.3em;
-  overflow-wrap: break-word; /* breaks only identifiers longer than the line, never short words */
+  /* "anywhere" (not break-word) also lowers the minimum width: a long command or identifier wraps
+     inside its box instead of widening the whole page on phones. In tables code stays on one line. */
+  overflow-wrap: anywhere;
 }
 .md-table .ic {
   white-space: nowrap; /* "any" split into "an / y" inside narrow cells */
@@ -96,6 +98,10 @@ h4.md-h {
 .callout {
   --c: var(--muted);
   display: grid;
+  /* one column, even for 💡 callouts: they share the class "tip" with the two-column tip box */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: normal;
+  font-size: inherit;
   gap: 0.5rem;
   padding: 0.7rem 1rem;
   border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line));
@@ -105,6 +111,7 @@ h4.md-h {
 }
 .callout > * {
   margin: 0;
+  min-width: 0;
 }
 .callout.goal,
 .callout.tip {

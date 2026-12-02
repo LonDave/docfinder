@@ -21,7 +21,7 @@ _Type the name of a programming language or framework and get its documentation 
 
 Python, JavaScript, TypeScript, Java, SQL, PostgreSQL, MySQL, Node.js, Express, React, Angular.
 
-Il percorso **TypeScript** è un manuale completo in 14 capitoli (dalle basi a Node.js + Express, errori comuni e cheatsheet), in italiano e in inglese: ogni blocco di codice è verificato con `tsc` in modalità strict. Gli altri percorsi verranno portati allo stesso livello di dettaglio, uno alla volta.
+**TypeScript, JavaScript, Python, Java, SQL, PostgreSQL, Node.js ed Express** sono manuali completi a capitoli (da 11 a 14 ciascuno), in italiano e in inglese: teoria con esempi, esercizi con soluzione, un progetto finale, un capitolo sugli errori comuni e un cheatsheet. Gli esempi di codice sono stati eseguiti per verificarli: TypeScript con `tsc` in modalità strict, JavaScript, Node.js ed Express con Node, Python con l'interprete, SQL con SQLite e PostgreSQL con PostgreSQL 19. Fanno eccezione gli esempi Java, che non sono stati compilati e sono stati controllati a mano. MySQL, React e Angular verranno portati allo stesso livello di dettaglio.
 
 ### Percorsi guidati
 

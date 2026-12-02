@@ -15,6 +15,8 @@ export function renderChrome() {
     ? `<span class="sep">/</span><span>${esc(e.i)}</span><span class="sep">/</span><span>${esc(currentFileName())}</span>`
     : "";
   $("#search-label").textContent = l.searchLabel;
+  $("#search-btn").setAttribute("aria-label", l.searchLabel); // the visible label is hidden on phones
+  $("#skip-link").textContent = l.skipToContent;
   const settingsBtn = $("#settings-btn");
   settingsBtn.setAttribute("aria-label", l.settings);
   settingsBtn.title = l.settings;

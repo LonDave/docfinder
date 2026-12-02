@@ -2,6 +2,7 @@
 export const STRINGS = {
   it: {
     searchLabel: "Cerca un linguaggio",
+    skipToContent: "Vai al contenuto",
     welcomeTitle: "Quale linguaggio vuoi imparare?",
     welcomeLead:
       "Scrivi il nome di un linguaggio o di un framework, anche abbreviato o con un errore di battitura. DocFinder lo riconosce e costruisce un percorso a moduli con spiegazioni, esempi, esercizi e link alle sezioni giuste della documentazione ufficiale.",
@@ -142,6 +143,7 @@ export const STRINGS = {
   },
   en: {
     searchLabel: "Search a language",
+    skipToContent: "Skip to content",
     welcomeTitle: "Which language do you want to learn?",
     welcomeLead:
       "Type the name of a language or framework, even abbreviated or misspelled. DocFinder recognizes it and builds a modular path with explanations, examples, exercises and links to the right sections of the official documentation.",

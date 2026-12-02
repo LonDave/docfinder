@@ -1,5 +1,7 @@
 // DocFinder service worker: keeps the app working offline.
-// The build replaces 202612021948 and [
+// The build fills in the cache version and the list of files, so every build gets a fresh cache.
+const CACHE = "docfinder-202612022036";
+const FILES = [
   "./",
   "css/base.css",
   "css/components.css",
@@ -50,9 +52,7 @@
   "content/react.json",
   "content/sql.json",
   "content/typescript.json"
-], so every build gets a fresh cache.
-const CACHE = "docfinder-__VERSION__";
-const FILES = __FILES__;
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

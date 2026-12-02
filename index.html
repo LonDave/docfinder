@@ -8,7 +8,8 @@
       name="description"
       content="Trova la documentazione di un linguaggio di programmazione, organizzata in un percorso con spiegazioni, esempi ed esercizi."
     />
-    <meta name="theme-color" content="#2647d0" />
+    <meta name="theme-color" content="#e8eaf0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101219" media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -34,10 +35,25 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
+    <button class="skip-link" id="skip-link" type="button"></button>
     <div class="shell" id="shell">
       <header class="titlebar">
-        <button class="icon-btn" id="side-toggle" type="button" aria-label="Menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <button
+          class="icon-btn"
+          id="side-toggle"
+          type="button"
+          aria-label="Menu"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
@@ -48,6 +64,7 @@
         <span class="spacer"></span>
         <button class="search-btn" id="search-btn" type="button">
           <svg
+            aria-hidden="true"
             viewBox="0 0 24 24"
             width="15"
             height="15"
@@ -58,10 +75,11 @@
           >
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" /></svg
-          ><span class="label" id="search-label"></span><kbd>/</kbd>
+          ><span class="label" id="search-label"></span><kbd aria-hidden="true">/</kbd>
         </button>
         <button class="icon-btn" id="settings-btn" type="button" aria-haspopup="dialog">
           <svg
+            aria-hidden="true"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -79,7 +97,7 @@
       <div class="workspace">
         <aside class="sidebar" id="sidebar"></aside>
         <div class="side-backdrop" id="side-backdrop"></div>
-        <main class="editor" id="app"></main>
+        <main class="editor" id="app" tabindex="-1"></main>
       </div>
       <footer class="statusbar" id="status"></footer>
     </div>

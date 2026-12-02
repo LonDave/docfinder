@@ -82,6 +82,20 @@ h3 {
   gap: 0.7rem;
   min-width: 0;
 }
+/* Grid children may shrink below their content, and very long words (commands, variables, URLs)
+   wrap instead of widening the page on narrow phones */
+.sec > *,
+.page > * {
+  min-width: 0;
+}
+.prose,
+.note,
+.tip,
+.lead,
+.md p,
+.md li {
+  overflow-wrap: break-word;
+}
 .sec-label {
   font: 0.8rem var(--font-mono);
   color: var(--hl-com);
@@ -215,4 +229,25 @@ h3 {
   .editor {
     scroll-behavior: auto;
   }
+}
+
+/* "Skip to content": the first stop of the Tab key, visible only while focused */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 50;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
+}
+#app:focus {
+  outline: none;
 }

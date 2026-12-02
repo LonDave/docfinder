@@ -103,11 +103,11 @@
   white-space: nowrap;
 }
 .lang-card .x {
-  font: 0.72rem var(--font-mono);
+  font: 0.78rem var(--font-mono);
   color: var(--faint);
 }
 .lang-card .full {
-  font: 700 0.62rem var(--font-mono);
+  font: 700 0.7rem var(--font-mono);
   color: var(--accent);
   border: 1px solid currentColor;
   border-radius: 3px;
@@ -199,9 +199,19 @@
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+/* The hidden radios stay inside their label: without a positioned parent they were placed relative to the
+   page, made it taller than the screen and let it scroll into empty space on phones */
+.choice label,
+.seg label {
+  position: relative;
+}
 .choice input,
 .seg input {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
   pointer-events: none;
 }

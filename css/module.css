@@ -24,7 +24,7 @@
   border: 1px solid var(--line);
   background: var(--editor);
   border-radius: 4px;
-  font: 0.72rem var(--font-mono);
+  font: 0.78rem var(--font-mono);
   padding: 0.1rem 0.5rem;
   cursor: pointer;
   color: var(--muted);
