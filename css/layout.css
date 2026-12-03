@@ -238,6 +238,81 @@
   height: 100%;
   background: var(--ok);
 }
+/* Search inside the open path */
+.ex-search {
+  padding: 0.15rem 0.8rem 0.45rem;
+}
+.ex-search input {
+  width: 100%;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--editor);
+  font-size: 16px; /* 16px: phones do not zoom in when the field gets focus */
+}
+.ex-search input::placeholder {
+  color: var(--faint);
+}
+.ex-count {
+  padding: 0.1rem 1.1rem 0.35rem;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+.ex-hit {
+  width: 100%;
+  display: grid;
+  gap: 0.1rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  padding: 0.4rem 1rem 0.45rem 1.1rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.ex-hit:hover {
+  background: var(--hover);
+  border-left-color: var(--accent);
+}
+.ex-hit .hit-file {
+  font: 0.72rem var(--font-mono);
+  color: var(--muted);
+}
+.ex-hit .hit-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ex-hit .hit-text {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.ex-hit mark {
+  background: var(--select);
+  color: var(--ink);
+  border-radius: 2px;
+}
+/* The section opened from a result lights up for a moment */
+.hit-flash {
+  animation: hit-flash 1.6s ease-out;
+}
+@keyframes hit-flash {
+  from {
+    box-shadow: 0 0 0 3px var(--accent);
+    border-radius: 6px;
+  }
+  to {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hit-flash {
+    animation: none;
+  }
+}
 .ex-empty {
   padding: 0.2rem 1.1rem;
   font-size: 0.82rem;
@@ -247,4 +322,69 @@
   height: 1px;
   background: var(--line);
   margin: 0.6rem 0;
+}
+
+/* Sidebar groups (home): a header button opens and closes each one */
+.ex-group {
+  margin-bottom: 0.15rem;
+}
+.ex-gh {
+  margin: 0;
+  font: inherit;
+}
+.ex-toggle {
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  text-align: left;
+}
+.ex-toggle:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.ex-toggle .gt {
+  flex: 1;
+  min-width: 0;
+}
+.ex-toggle .count {
+  font: 0.72rem var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ex-toggle .chev {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  flex: none;
+}
+.ex-toggle[aria-expanded="true"] .chev {
+  transform: rotate(45deg);
+}
+.ex-toggle:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Status bar: the variant switch (JS ⇄ TS) */
+.st-btn {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0 0.3rem;
+  margin: 0 -0.3rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.st-btn:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+.st-btn:focus-visible {
+  outline: 2px solid var(--status-ink);
+  outline-offset: 0;
 }

@@ -34,10 +34,17 @@ export function renderChrome() {
   const done = progress(e.i);
   const count = all.filter((m) => done[m.id]).length;
   const known = o.known ? BY_ID[o.known] : null;
+  // Variant of the code (JavaScript / TypeScript): a button that switches to the other one
+  const c = state.content;
+  const other = c?.variants?.find((v) => v !== c.variant);
+  const variant = other
+    ? `<button class="item st-btn" type="button" data-variant="${esc(other)}" title="${esc(l.switchVariant(l.variants[other]))}" aria-label="${esc(l.variantQ)}: ${esc(l.variants[c.variant])}. ${esc(l.switchVariant(l.variants[other]))}">${esc(c.variant.toUpperCase())} ⇄</button>`
+    : "";
   status.innerHTML = [
     `<span class="item">${dot(e)}${esc(e.n)}</span>`,
     `<span class="item narrow">${esc(l.levels[o.level])}</span>`,
     o.version ? `<span class="item wide">v${esc(o.version)}</span>` : "",
+    variant,
     known ? `<span class="item wide">⇄ ${esc(known.n)}</span>` : "",
     `<span class="item">✓ ${count}/${all.length} ${esc(l.stDone)}</span>`,
     lang,

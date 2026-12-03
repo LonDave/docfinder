@@ -22,6 +22,8 @@ export const state = {
   tab: "study",
   /** Open file in the explorer: a module id, "readme" or "claude" */
   mod: null,
+  /** Text of the search inside the open path (sidebar) */
+  sideQuery: "",
   confirmClear: false,
 };
 

@@ -7,10 +7,10 @@ import { render } from "../ui/render.js";
 import { showWebResult } from "../views/not-found.js";
 import { readSetupForm } from "../views/setup.js";
 import { pushRecent, savedOptions, saveOptions } from "./library.js";
-import { loadContent, modules, reviewUntil } from "./path.js";
+import { cachedContent, loadContent, modules, reviewUntil, withVariant } from "./path.js";
 import { state } from "./state.js";
 
-const DEFAULT_OPTIONS = { purpose: "study", level: 1, version: "", known: "" };
+const DEFAULT_OPTIONS = { purpose: "study", level: 1, version: "", known: "", variant: "" };
 const closeSidebar = () => $("#shell").classList.remove("side-open");
 
 export function goHome(focusSearch = false) {
@@ -23,8 +23,11 @@ export function goHome(focusSearch = false) {
 
 /** Opens a catalog (or Wikipedia) entry on its setup page and loads its content in the background. */
 export async function openEntry(e) {
+  if (state.entry !== e) state.sideQuery = "";
   Object.assign(state, { entry: e, content: null, contentError: false, mod: null, view: "setup" });
   state.opts = { ...DEFAULT_OPTIONS, ...(e.web ? null : savedOptions(e.i)) };
+  // The version always starts from the latest one the path documents (the setup page picks it)
+  state.opts.version = "";
   closeSidebar();
   if (!e.web) {
     pushRecent(e.i);
@@ -33,7 +36,7 @@ export async function openEntry(e) {
   render();
   if (!FULL.includes(e.i)) return;
   try {
-    state.content = await loadContent(e.i);
+    state.content = withVariant(await loadContent(e.i), state.opts.variant);
   } catch {
     state.contentError = true;
   }
@@ -64,6 +67,7 @@ export function commitSetup(target = null) {
   const e = state.entry;
   readSetupForm($("#setup-form"));
   if (!e.web) saveOptions(e.i, state.opts);
+  if (cachedContent(e.i)) state.content = withVariant(cachedContent(e.i), state.opts.variant);
   state.tab = state.opts.purpose;
   if (target && state.tab === "reference") state.tab = "study";
   const review = reviewUntil();
@@ -77,6 +81,17 @@ export function commitSetup(target = null) {
       .then(() => state.view === "path" && render(true))
       .catch(() => {});
   }
+}
+
+/** Switches a path between its JavaScript and TypeScript variants: same module, same progress. */
+export function setVariant(name) {
+  const e = state.entry;
+  const raw = e && cachedContent(e.i);
+  if (!raw?.v?.[name]) return;
+  state.opts.variant = name;
+  saveOptions(e.i, state.opts);
+  state.content = withVariant(raw, name);
+  render(true);
 }
 
 /** Opens a file from the explorer: config, readme, claude or a module id. */
@@ -94,6 +109,28 @@ export function openFile(id) {
   if (state.tab === "reference") state.tab = "study";
   state.mod = id;
   render();
+}
+
+/** Opens a search result of the sidebar: the module, then the section (a number), the exercises or the top. */
+export function openHit(value) {
+  const [id, sec] = value.split("|");
+  if (state.view === "setup") commitSetup(id);
+  closeSidebar();
+  state.tab = sec === "ex" ? "exercises" : "study";
+  state.mod = id;
+  render();
+  const app = $("#app");
+  const target = /^\d+$/.test(sec)
+    ? app.querySelectorAll(".md-sec")[Number(sec)]
+    : sec === "ex"
+      ? app.querySelector(".exs")
+      : null;
+  if (!target) return;
+  // "instant": a smooth scroll through a long chapter would end after the highlight has faded
+  target.scrollIntoView({ block: "start", behavior: "instant" });
+  target.classList.remove("hit-flash");
+  void target.offsetWidth; // restarts the animation when the same result is opened twice
+  target.classList.add("hit-flash");
 }
 
 /** Opens the language named in the URL hash (#python), if any. Returns whether it did. */

@@ -1,7 +1,17 @@
-// Catalog of languages and frameworks.
-// i = id, n = name, k = l (language) | f (framework/library), b = base language, a = aliases,
+// Catalog of languages, runtimes, frameworks and libraries.
+// i = id, n = name, k = kind, b = base language, a = aliases,
 // y = year, x = file extension, d = docs, t = tutorial, lx/ex/rc/rm/dd = ids on Learn X, Exercism,
 // Rosetta Code, roadmap.sh and DevDocs, hl = highlight.js language.
+//
+// Kinds (k) follow the definition each project gives in its official documentation:
+//   l   = language
+//   rt  = runtime: runs a language outside the browser (Node.js, Deno)
+//   f   = framework: calls your code and decides the structure of the app (Express, Angular, Django,
+//         Tailwind CSS "utility-first CSS framework", TensorFlow "end-to-end platform", game engines)
+//   lib = library: your code calls it (React, jQuery, pandas, NumPy, PyTorch "tensor library",
+//         Bootstrap "frontend toolkit", TypeORM)
+/** Kinds in the order they are listed on the home page and in the sidebar. */
+export const KINDS = ["l", "rt", "f", "lib"];
 
 /** Languages with a complete built-in path (content/<id>.json). */
 export const FULL = [
@@ -728,11 +738,11 @@ export const CATALOG = [
     lx: "smalltalk",
     rc: "Smalltalk",
   },
-  /* Frameworks and libraries: b = base language */
+  /* Runtimes, frameworks and libraries: b = base language */
   {
     i: "react",
     n: "React",
-    k: "f",
+    k: "lib",
     b: "javascript",
     a: "reactjs|react.js",
     y: 2013,
@@ -793,7 +803,7 @@ export const CATALOG = [
   {
     i: "nodejs",
     n: "Node.js",
-    k: "f",
+    k: "rt",
     b: "javascript",
     a: "node|node.js|nodejs",
     y: 2009,
@@ -803,7 +813,7 @@ export const CATALOG = [
     rm: "nodejs",
     dd: "node",
   },
-  { i: "deno", n: "Deno", k: "f", b: "typescript", a: "", y: 2018, d: "https://docs.deno.com/", dd: "deno" },
+  { i: "deno", n: "Deno", k: "rt", b: "typescript", a: "", y: 2018, d: "https://docs.deno.com/", dd: "deno" },
   {
     i: "express",
     n: "Express",
@@ -815,6 +825,17 @@ export const CATALOG = [
     d: "https://expressjs.com/en/5x/api.html",
     t: "https://expressjs.com/en/starter/installing.html",
     dd: "express",
+  },
+  {
+    i: "typeorm",
+    n: "TypeORM",
+    k: "lib",
+    b: "typescript",
+    a: "type orm|typeorm.io",
+    y: 2016,
+    x: ".ts",
+    d: "https://typeorm.io/docs/getting-started",
+    t: "https://typeorm.io/docs/data-source/data-source",
   },
   {
     i: "django",
@@ -930,7 +951,7 @@ export const CATALOG = [
   {
     i: "jquery",
     n: "jQuery",
-    k: "f",
+    k: "lib",
     b: "javascript",
     a: "",
     y: 2006,
@@ -951,7 +972,7 @@ export const CATALOG = [
   {
     i: "bootstrap",
     n: "Bootstrap",
-    k: "f",
+    k: "lib",
     b: null,
     a: "",
     y: 2011,
@@ -961,7 +982,7 @@ export const CATALOG = [
   {
     i: "pandas",
     n: "pandas",
-    k: "f",
+    k: "lib",
     b: "python",
     a: "",
     y: 2008,
@@ -972,7 +993,7 @@ export const CATALOG = [
   {
     i: "numpy",
     n: "NumPy",
-    k: "f",
+    k: "lib",
     b: "python",
     a: "",
     y: 2006,
@@ -983,7 +1004,7 @@ export const CATALOG = [
   {
     i: "pytorch",
     n: "PyTorch",
-    k: "f",
+    k: "lib",
     b: "python",
     a: "torch",
     y: 2016,

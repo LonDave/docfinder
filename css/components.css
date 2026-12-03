@@ -97,6 +97,7 @@ h3 {
   overflow-wrap: break-word;
 }
 .sec-label {
+  margin: 0;
   font: 0.8rem var(--font-mono);
   color: var(--hl-com);
 }
@@ -228,6 +229,10 @@ h3 {
   }
   .editor {
     scroll-behavior: auto;
+  }
+  .sidebar,
+  .ex-toggle .chev {
+    transition: none;
   }
 }
 

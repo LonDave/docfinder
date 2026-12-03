@@ -14,6 +14,7 @@ _Type the name of a programming language or framework and get its documentation 
   - un esempio commentato, affiancato allo stesso codice nel linguaggio che conosci già;
   - esercizi graduati con la soluzione nascosta;
   - i link alle sezioni precise della documentazione ufficiale.
+- **Per Node.js ed Express puoi scegliere JavaScript o TypeScript**: lo stesso percorso, capitolo per capitolo, con il codice che cambia davvero (tipi delle API, dati esterni validati, errori del compilatore). I progressi restano salvati quando cambi variante.
 - **Avvisa sulle versioni** quando un argomento richiede una versione più recente di quella che hai scelto.
 - **Tiene traccia dei progressi**, dei preferiti e delle ricerche recenti.
 
@@ -24,7 +25,7 @@ Python, JavaScript, TypeScript, Java, SQL, PostgreSQL, MySQL, Node.js, Express, 
 Sono tutti manuali completi a capitoli (da 11 a 15 ciascuno), in italiano e in inglese: teoria con esempi, esercizi con soluzione, un progetto finale, un capitolo sugli errori comuni con i messaggi reali e un cheatsheet. Gli esempi di codice sono stati eseguiti per verificarli:
 
 - TypeScript con `tsc` in modalità strict;
-- JavaScript, Node.js ed Express con Node;
+- JavaScript, Node.js ed Express con Node; le varianti TypeScript di Node.js ed Express anche con `tsc` 7 in modalità strict (le righe che devono fallire producono davvero l'errore indicato);
 - Python con l'interprete;
 - SQL con SQLite, PostgreSQL con PostgreSQL 19, MySQL con MySQL 8.4 e 9.7;
 - React con TypeScript strict, rendering con `react-dom` e test di interazione con Vitest e Testing Library;
@@ -42,7 +43,7 @@ Se un nome non è nel catalogo, DocFinder lo cerca su Wikipedia per capire se è
 
 1. Scrivi un nome nella barra di ricerca e premi Invio.
 2. Scegli obiettivo, livello, versione ed eventualmente un linguaggio che conosci già.
-3. Segui i moduli dalla barra **Esplora** a sinistra e segna come completati quelli che hai finito.
+3. Segui i moduli dalla barra **Esplora** a sinistra e segna come completati quelli che hai finito. La barra raggruppa il catalogo in Linguaggi, Runtime, Framework e Librerie; si apre e si chiude con il pulsante ☰, anche sul telefono.
 
 Il pulsante ⚙ in alto a destra cambia lingua (italiano o inglese), tema (automatico, chiaro o scuro) e dimensione del testo. Il tasto `/` riporta alla ricerca da qualsiasi punto.
 

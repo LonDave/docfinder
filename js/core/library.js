@@ -3,7 +3,7 @@ import { storage } from "../lib/storage.js";
 
 const MAX_RECENT = 8;
 /** Keys kept by "clear all data": interface preferences are not personal data. */
-const PREFERENCE_KEYS = ["ui", "theme", "size"];
+const PREFERENCE_KEYS = ["ui", "theme", "size", "sideGroups", "sideClosed"];
 
 export const recent = () => storage.get("recent", []);
 

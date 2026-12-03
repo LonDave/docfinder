@@ -28,6 +28,7 @@ export function render(keepScroll = false) {
   renderSidebar($("#sidebar"));
   renderChrome();
   if (settingsOpen()) renderSettings();
+  document.dispatchEvent(new Event("df:rendered")); // labels that follow the interface language
   // "instant": the editor scrolls smoothly, and an animated jump to the top would leave the next
   // render (e.g. when the known language's examples arrive) halfway down the page
   app.scrollTo({ top: keepScroll ? y : 0, behavior: "instant" });

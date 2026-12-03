@@ -39,14 +39,22 @@
     display: none;
   }
   /* Touch targets: explorer rows at least ~40px tall */
-  .ex-item {
+  .ex-item,
+  .ex-toggle {
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
     font-size: 0.9rem;
   }
+  .ex-toggle {
+    font-size: 0.75rem;
+  }
 }
+/* Wider screens: the title-bar button hides the sidebar and the editor takes its space */
 @media (min-width: 861px) {
-  #side-toggle {
+  .shell.side-closed .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell.side-closed .sidebar {
     display: none;
   }
 }

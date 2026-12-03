@@ -16,6 +16,16 @@ export async function loadContent(id) {
   return cache[id];
 }
 
+/**
+ * One variant (JavaScript or TypeScript) of a path that has them: its outline, modules, guide, highlighting
+ * language and file extension, on top of the shared fields. Paths without variants are returned unchanged.
+ */
+export function withVariant(content, variant) {
+  if (!content?.v) return content;
+  const name = content.v[variant] ? variant : content.variant;
+  return { ...content, ...content.v[name], variant: name };
+}
+
 /** Content already loaded for `id`, without fetching. */
 export const cachedContent = (id) => cache[id] || null;
 
@@ -26,7 +36,7 @@ export const hasBuiltInContent = () => FULL.includes(state.entry.i) && !!state.c
 export function modules() {
   const { content, entry } = state;
   if (content?.outline && entry && content.id === entry.i) return content.outline;
-  return entry?.k === "f" ? FW_MODULES : LANG_MODULES;
+  return entry && entry.k !== "l" ? FW_MODULES : LANG_MODULES;
 }
 
 export const findModule = (id) => modules().find((m) => m.id === id);
@@ -42,6 +52,7 @@ export const reviewUntil = () => [0, 0, 1, 2][state.opts.level] ?? 0;
 
 const fileExtension = () => {
   const e = state.entry;
+  if (state.content?.x && state.content.id === e.i) return state.content.x;
   return e.x || (e.b && BY_ID[e.b]?.x) || ".md";
 };
 

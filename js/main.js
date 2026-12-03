@@ -2,33 +2,61 @@
 import { BY_ID } from "./data/catalog.js";
 import { $, copyText, toast } from "./lib/dom.js";
 import { clearUserData, progress, setProgress, toggleFavorite } from "./core/library.js";
-import { commitSetup, goHome, openEntry, openFile, routeFromHash, search } from "./core/navigation.js";
+import {
+  commitSetup,
+  goHome,
+  openEntry,
+  openFile,
+  openHit,
+  routeFromHash,
+  search,
+  setVariant,
+} from "./core/navigation.js";
 import { applyPrefs, setPref, state, t } from "./core/state.js";
+import { storage } from "./lib/storage.js";
+import { toggleGroup, updatePathSearch } from "./views/sidebar.js";
 import { render } from "./ui/render.js";
 import { closeSuggestions, moveSuggestion, selectedSuggestion, updateSuggestions } from "./views/home.js";
 import { closeSettings, openSettings, renderSettings, settingsOpen } from "./views/settings.js";
 
 const shell = $("#shell");
-const toggleSidebar = () => shell.classList.toggle("side-open");
-
-/* On phones the sidebar is an off-canvas drawer: while closed it must not be reachable with Tab or by
-   screen readers (inert), the menu button reports its state, and focus moves into it and back. */
 const narrowScreen = matchMedia("(max-width: 860px)");
-let sidebarWasOpen = false;
+
+/* Sidebar. On phones it is an off-canvas drawer (class side-open, never remembered); on wider screens
+   the same button hides and shows it (class side-closed, remembered) and the editor takes the space.
+   While hidden it must not be reachable with Tab or by screen readers (inert); the button reports its
+   state, and focus moves into the sidebar when it opens and back to the button when it closes. */
+if (storage.get("sideClosed", false)) shell.classList.add("side-closed");
+const sidebarVisible = () =>
+  narrowScreen.matches ? shell.classList.contains("side-open") : !shell.classList.contains("side-closed");
+function toggleSidebar() {
+  if (narrowScreen.matches) return shell.classList.toggle("side-open");
+  storage.set("sideClosed", shell.classList.toggle("side-closed"));
+}
+
+let sidebarWasVisible = sidebarVisible();
 function syncSidebar() {
-  const open = shell.classList.contains("side-open");
+  const l = t();
+  const visible = sidebarVisible();
   const sidebar = $("#sidebar");
   const toggle = $("#side-toggle");
-  sidebar.inert = narrowScreen.matches && !open;
-  toggle.setAttribute("aria-expanded", String(open || !narrowScreen.matches));
-  if (open && !sidebarWasOpen)
+  sidebar.inert = !visible;
+  toggle.setAttribute("aria-expanded", String(visible));
+  const label = narrowScreen.matches ? l.menu : visible ? l.sideHide : l.sideShow;
+  toggle.setAttribute("aria-label", label);
+  toggle.title = narrowScreen.matches ? label : `${label} (Ctrl+B)`;
+  const moved = visible !== sidebarWasVisible;
+  if (moved && visible && narrowScreen.matches)
     (sidebar.querySelector('[aria-current="true"]') || sidebar.querySelector("button"))?.focus();
-  if (!open && sidebarWasOpen && sidebar.contains(document.activeElement)) toggle.focus();
-  sidebarWasOpen = open;
+  if (moved && !visible && sidebar.contains(document.activeElement)) toggle.focus();
+  sidebarWasVisible = visible;
 }
 new MutationObserver(syncSidebar).observe(shell, { attributes: true, attributeFilter: ["class"] });
-narrowScreen.addEventListener("change", syncSidebar);
-syncSidebar();
+narrowScreen.addEventListener("change", () => {
+  shell.classList.remove("side-open");
+  syncSidebar();
+});
+document.addEventListener("df:rendered", syncSidebar);
 
 /** Click handlers, keyed by element id or by data-* attribute (camelCase, as in dataset). */
 const CLICK_BY_ID = {
@@ -61,6 +89,12 @@ const CLICK_BY_DATA = {
   open: (id) => openEntry(BY_ID[id]),
   useWeb: () => state.webEntry && openEntry(state.webEntry),
   file: (id) => openFile(id),
+  hit: (value) => openHit(value),
+  group: (_, el) => toggleGroup(el),
+  variant: (name) => {
+    setVariant(name);
+    $("#status [data-variant]")?.focus(); // the status bar was redrawn: keep the focus on the switch
+  },
   mode: (mode) => {
     state.tab = mode;
     render();
@@ -109,6 +143,7 @@ document.addEventListener("change", (ev) => {
 
 document.addEventListener("input", (ev) => {
   if (ev.target.id === "q") updateSuggestions(ev.target.value);
+  if (ev.target.id === "side-q") updatePathSearch(ev.target.value);
 });
 
 document.addEventListener("submit", (ev) => {
@@ -130,9 +165,25 @@ document.addEventListener("keydown", (ev) => {
     if (ev.key === "ArrowUp" && moveSuggestion(-1)) return ev.preventDefault();
     if (ev.key === "Escape") return closeSuggestions();
   }
+  // Search inside the path: Enter opens the first result, Esc empties the field
+  if (ev.target.id === "side-q") {
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      return $("#ex-hits .ex-hit")?.click();
+    }
+    if (ev.key === "Escape" && ev.target.value) {
+      ev.target.value = "";
+      return updatePathSearch("");
+    }
+  }
   if (ev.key === "Escape") {
     if (settingsOpen()) return closeSettings();
     if (shell.classList.contains("side-open")) return shell.classList.remove("side-open");
+  }
+  // Ctrl+B (⌘B) shows or hides the sidebar, as in code editors
+  if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && !ev.shiftKey && ev.key.toLowerCase() === "b") {
+    ev.preventDefault();
+    return toggleSidebar();
   }
   // "/" or Ctrl+K jumps to the search box from anywhere, except while typing
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName);
@@ -146,6 +197,7 @@ window.addEventListener("hashchange", routeFromHash);
 
 applyPrefs();
 if (!routeFromHash()) render();
+syncSidebar();
 
 // Offline support: only over https (GitHub Pages), never on the local preview server.
 if ("serviceWorker" in navigator && location.protocol === "https:") {

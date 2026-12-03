@@ -38,7 +38,15 @@ export async function findOnWikipedia(query) {
   return {
     i: "web-" + compact(title).replace(/[^a-z0-9]/g, ""),
     n: title,
-    k: /framework|library/.test(lower) && !/programming language/.test(lower) ? "f" : "l",
+    k: /programming language/.test(lower)
+      ? "l"
+      : /\bruntime\b/.test(lower)
+        ? "rt"
+        : /\blibrary\b/.test(lower)
+          ? "lib"
+          : /framework/.test(lower)
+            ? "f"
+            : "l",
     d: url,
     wiki: url,
     web: true,

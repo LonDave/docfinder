@@ -1,5 +1,5 @@
-// Home page: search box with suggestions, main languages and frameworks.
-import { CATALOG, FULL, PLANNED } from "../data/catalog.js";
+// Home page: search box with suggestions, main languages, runtimes, frameworks and libraries.
+import { CATALOG, FULL, KINDS, PLANNED } from "../data/catalog.js";
 import { $, esc } from "../lib/dom.js";
 import { compact, lookup, startingWith } from "../lib/search.js";
 import { state, t } from "../core/state.js";
@@ -10,9 +10,15 @@ const suggestions = { items: [], active: -1 };
 
 export function renderHome(app) {
   const l = t();
-  // Languages only: React, Angular, Node.js and Express are listed under frameworks
+  // Main languages only (the sidebar lists them all); then every runtime, framework and library
   const main = CATALOG.filter((e) => e.k === "l" && (FULL.includes(e.i) || PLANNED.includes(e.i)));
-  const frameworks = CATALOG.filter((e) => e.k === "f").slice(0, 16);
+  const kindSection = (k) => {
+    const items = CATALOG.filter((e) => e.k === k).sort((a, b) => FULL.includes(b.i) - FULL.includes(a.i));
+    return `<section class="sec">
+      <h2 class="sec-label">// ${esc(l.groups[k].toLowerCase())}</h2>
+      <div class="lang-grid">${items.map(langCard).join("")}</div>
+    </section>`;
+  };
   suggestions.items = [];
   suggestions.active = -1;
 
@@ -37,14 +43,13 @@ export function renderHome(app) {
       <li><b>${esc(l.how[4])}</b>${esc(l.how[5])}</li>
     </ol>
     <section class="sec">
-      <div class="sec-label">// ${esc(l.popular.toLowerCase())}</div>
+      <h2 class="sec-label">// ${esc(l.popular.toLowerCase())}</h2>
       <div class="lang-grid">${main.map(langCard).join("")}</div>
       <p class="hint" style="margin:0">${esc(l.fullHint)}</p>
     </section>
-    <section class="sec">
-      <div class="sec-label">// ${esc(l.fwTitle.toLowerCase())}</div>
-      <div class="lang-grid">${frameworks.map(langCard).join("")}</div>
-    </section>
+    ${KINDS.filter((k) => k !== "l")
+      .map(kindSection)
+      .join("")}
   </div>`;
 
   if (matchMedia("(min-width: 700px)").matches) $("#q").focus();
@@ -57,7 +62,7 @@ function paintSuggestions() {
   box.hidden = !suggestions.items.length;
   box.innerHTML = suggestions.items
     .map((e, i) => {
-      const kind = (e.k === "f" ? l.fw : l.lang) + (FULL.includes(e.i) ? ` · ${l.fullShort}` : "");
+      const kind = (l.kinds[e.k] || l.kinds.l) + (FULL.includes(e.i) ? ` · ${l.fullShort}` : "");
       return `<li><button type="button" role="option" data-open="${esc(e.i)}" aria-selected="${i === suggestions.active}">${dot(e)}<span>${esc(e.n)}</span><span class="kind">${esc(kind)}</span></button></li>`;
     })
     .join("");

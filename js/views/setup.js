@@ -1,4 +1,4 @@
-// Setup page (config.json): goal, level, version and a language the user already knows.
+// Setup page (config.json): goal, level, version, code variant (JavaScript / TypeScript) and a known language.
 import { BY_ID, CATALOG, FULL, PLANNED } from "../data/catalog.js";
 import { esc } from "../lib/dom.js";
 import { isFavorite } from "../core/library.js";
@@ -16,9 +16,12 @@ export function renderSetup(app) {
   const l = t();
   const { entry: e, opts: o, content: c } = state;
   const full = FULL.includes(e.i);
-  const base = e.b ? BY_ID[e.b] : null;
+  // A path with variants is based on the language of the chosen variant (JavaScript or TypeScript)
+  const base = c?.variants ? BY_ID[c.hl] : e.b ? BY_ID[e.b] : null;
   const versions = c?.versions || [];
   if (versions.length && !versions.includes(o.version)) o.version = versions[0];
+  const variants = c?.variants || [];
+  if (variants.length && !variants.includes(o.variant)) o.variant = c.variant;
 
   const purpose = `<div class="choice">${Object.entries(l.purposes)
     .map(([k, [name, desc]]) =>
@@ -29,6 +32,7 @@ export function renderSetup(app) {
   const version = versions.length
     ? `<select id="version" aria-label="${esc(l.versionQ)}">${versions.map((v) => `<option ${v === o.version ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>`
     : `<input class="text-input" id="version" type="text" aria-label="${esc(l.versionQ)}" placeholder="${esc(l.versionFreePh)}" value="${esc(o.version)}">`;
+  const variant = `<div class="seg">${variants.map((v) => radio("variant", v, o.variant === v, esc(l.variants[v] || v))).join("")}</div>`;
   const knownOptions = CATALOG.filter((x) => x.k === "l" && x.i !== e.i)
     .map(
       (x) =>
@@ -40,7 +44,7 @@ export function renderSetup(app) {
   const tags = [
     `<span class="tag ${full ? "accent" : ""}">${esc(full ? l.fullPath : l.guidedPath)}</span>`,
     e.y ? `<span class="tag">${esc(l.since)} ${e.y}</span>` : "",
-    e.x ? `<span class="tag">${esc(e.x)}</span>` : "",
+    c?.x || e.x ? `<span class="tag">${esc(c?.x || e.x)}</span>` : "",
     e.web
       ? ""
       : `<button class="btn btn-ghost btn-sm" type="button" data-fav>${esc(isFavorite(e.i) ? l.favOn : l.fav)}</button>`,
@@ -49,7 +53,7 @@ export function renderSetup(app) {
   app.innerHTML = `<div class="tabbar"><div class="ftab">${dot(e)}${esc(currentFileName())}</div></div>
   <div class="page">
     <div class="sec">
-      <div class="eyebrow">// ${esc(e.k === "f" ? l.fw : l.lang)}${base ? " · " + esc(base.n) : ""}</div>
+      <div class="eyebrow">// ${esc(l.kinds[e.k] || l.kinds.l)}${base ? " · " + esc(base.n) : ""}</div>
       <h1 class="h1">${esc(e.n)}</h1>
       <div class="tags">${tags}</div>
     </div>
@@ -59,6 +63,7 @@ export function renderSetup(app) {
       ${row("docfinder.goal", l.purposeQ, l.purposeD, purpose)}
       ${row("docfinder.level", l.levelQ, l.levelD, level)}
       ${row("docfinder.version", l.versionQ, versions.length ? l.versionD : l.versionFreeD, version)}
+      ${variants.length > 1 ? row("docfinder.variant", l.variantQ, l.variantD, variant) : ""}
       ${e.k === "l" ? row("docfinder.knownLanguage", l.knownQ, l.knownD, known) : ""}
     </form>
     <div class="row">
@@ -77,4 +82,5 @@ export function readSetupForm(form) {
   o.level = +form.level.value;
   o.version = form.querySelector("#version").value.trim();
   o.known = form.querySelector("#known")?.value || "";
+  if (form.variant) o.variant = form.variant.value;
 }
