@@ -33,7 +33,7 @@ export function codeBlock(code, lang, label = "") {
 /** Card that opens a language from the home page. */
 export function langCard(e) {
   const badge = FULL.includes(e.i)
-    ? `<span class="full">${esc(t().fullShort)}</span>`
+    ? `<span class="full" title="${esc(t().fullHint)}">${esc(t().fullShort)}</span>`
     : e.x
       ? `<span class="x">${esc(e.x)}</span>`
       : "";

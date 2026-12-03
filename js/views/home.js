@@ -45,7 +45,6 @@ export function renderHome(app) {
     <section class="sec">
       <h2 class="sec-label">// ${esc(l.popular.toLowerCase())}</h2>
       <div class="lang-grid">${main.map(langCard).join("")}</div>
-      <p class="hint" style="margin:0">${esc(l.fullHint)}</p>
     </section>
     ${KINDS.filter((k) => k !== "l")
       .map(kindSection)

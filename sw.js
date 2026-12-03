@@ -1,6 +1,6 @@
 // DocFinder service worker: keeps the app working offline.
 // The build fills in the cache version and the list of files, so every build gets a fresh cache.
-const CACHE = "docfinder-202612031854";
+const CACHE = "docfinder-202612031908";
 const FILES = [
   "./",
   "css/base.css",
