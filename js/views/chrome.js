@@ -14,6 +14,8 @@ export function renderChrome() {
   $("#crumbs").innerHTML = inside
     ? `<span class="sep">/</span><span>${esc(e.i)}</span><span class="sep">/</span><span>${esc(currentFileName())}</span>`
     : "";
+  // A title per path: tabs, history and bookmarks tell paths apart
+  document.title = inside ? `${e.n} — DocFinder` : "DocFinder";
   $("#search-label").textContent = l.searchLabel;
   $("#search-btn").setAttribute("aria-label", l.searchLabel); // the visible label is hidden on phones
   $("#skip-link").textContent = l.skipToContent;

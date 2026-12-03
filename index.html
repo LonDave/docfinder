@@ -8,6 +8,17 @@
       name="description"
       content="Trova la documentazione di un linguaggio di programmazione, organizzata in un percorso con spiegazioni, esempi ed esercizi."
     />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://en.wikipedia.org; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DocFinder" />
+    <meta
+      property="og:description"
+      content="Percorsi di studio per linguaggi e framework: spiegazioni, esempi verificati ed esercizi con soluzioni."
+    />
     <meta name="theme-color" content="#e8eaf0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#101219" media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -31,10 +42,19 @@
     <link rel="stylesheet" href="css/responsive.css" />
 
     <!-- Syntax highlighting (global window.hljs), then the app as ES modules -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+      integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
+    <noscript>
+      <p class="noscript">DocFinder ha bisogno di JavaScript. · DocFinder needs JavaScript.</p>
+    </noscript>
     <button class="skip-link" id="skip-link" type="button"></button>
     <div class="shell" id="shell">
       <header class="titlebar">

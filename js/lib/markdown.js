@@ -82,16 +82,20 @@ function list(lines) {
     .join("")}</${tag}>`;
 }
 
+/** Removes HTML comments outside fenced code blocks: inside a block they are part of the example. */
+const stripComments = (s) =>
+  s
+    .split(/(^[ \t]*```[^\n]*\n[\s\S]*?^[ \t]*```[ \t]*$)/m)
+    .map((part, i) => (i % 2 ? part : part.replace(/<!--[\s\S]*?-->/g, "")))
+    .join("");
+
 /**
  * Renders Markdown to HTML.
  * @param {string} text
  * @param {(code: string, lang: string) => string} codeBlock renders a fenced block
  */
 export function markdown(text, codeBlock) {
-  const lines = String(text || "")
-    .replace(/\r\n/g, "\n")
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .split("\n");
+  const lines = stripComments(String(text || "").replace(/\r\n/g, "\n")).split("\n");
   const out = [];
   let para = [];
   const flush = () => {

@@ -70,3 +70,12 @@ img {
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+
+/* Shown only when JavaScript is off */
+.noscript {
+  margin: 0;
+  padding: 1rem;
+  font-weight: 600;
+  text-align: center;
+  background: var(--code-bg);
+}

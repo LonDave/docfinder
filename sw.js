@@ -1,6 +1,6 @@
 // DocFinder service worker: keeps the app working offline.
 // The build fills in the cache version and the list of files, so every build gets a fresh cache.
-const CACHE = "docfinder-202612022036";
+const CACHE = "docfinder-202612031315";
 const FILES = [
   "./",
   "css/base.css",
@@ -85,6 +85,11 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((hit) => hit || caches.match("index.html"))),
+      // Offline: the cached copy; a page that was never cached gets the app shell, anything else fails as a network error
+      .catch(() =>
+        caches
+          .match(event.request)
+          .then((hit) => hit || (event.request.mode === "navigate" ? caches.match("./") : Response.error())),
+      ),
   );
 });

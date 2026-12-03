@@ -21,7 +21,16 @@ _Type the name of a programming language or framework and get its documentation 
 
 Python, JavaScript, TypeScript, Java, SQL, PostgreSQL, MySQL, Node.js, Express, React, Angular.
 
-**TypeScript, JavaScript, Python, Java, SQL, PostgreSQL, Node.js ed Express** sono manuali completi a capitoli (da 11 a 14 ciascuno), in italiano e in inglese: teoria con esempi, esercizi con soluzione, un progetto finale, un capitolo sugli errori comuni e un cheatsheet. Gli esempi di codice sono stati eseguiti per verificarli: TypeScript con `tsc` in modalità strict, JavaScript, Node.js ed Express con Node, Python con l'interprete, SQL con SQLite e PostgreSQL con PostgreSQL 19. Fanno eccezione gli esempi Java, che non sono stati compilati e sono stati controllati a mano. MySQL, React e Angular verranno portati allo stesso livello di dettaglio.
+Sono tutti manuali completi a capitoli (da 11 a 15 ciascuno), in italiano e in inglese: teoria con esempi, esercizi con soluzione, un progetto finale, un capitolo sugli errori comuni con i messaggi reali e un cheatsheet. Gli esempi di codice sono stati eseguiti per verificarli:
+
+- TypeScript con `tsc` in modalità strict;
+- JavaScript, Node.js ed Express con Node;
+- Python con l'interprete;
+- SQL con SQLite, PostgreSQL con PostgreSQL 19, MySQL con MySQL 8.4 e 9.7;
+- React con TypeScript strict, rendering con `react-dom` e test di interazione con Vitest e Testing Library;
+- Angular con il compilatore di Angular 22 (`strictTemplates` attivo), rendering con `TestBed` e test di interazione con Vitest.
+
+I progetti finali di React e di Angular sono stati costruiti come applicazioni vere, in entrambe le lingue: la build non dà errori e i loro test passano. Fanno eccezione gli esempi Java, che non sono stati compilati e sono stati controllati a mano. Il README di ogni percorso spiega nel dettaglio come è stato verificato.
 
 ### Percorsi guidati
 
