@@ -118,7 +118,7 @@ h3 {
   border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--line));
   font-size: 0.97rem;
 }
-.tip b {
+.tip:not(.callout) b {
   font: 700 0.75rem var(--font-mono);
   color: var(--warn);
   padding-top: 0.2rem;

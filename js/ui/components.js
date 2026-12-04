@@ -42,8 +42,9 @@ export function langCard(e) {
 
 /** Row of the explorer sidebar. */
 export function explorerItem(attrs, label, { current = false, check, meta, cls = "", icon = "" } = {}) {
-  const tick = check === undefined ? "" : `<span class="check ${check ? "on" : ""}">✓</span>`;
-  return `<button type="button" class="ex-item ${cls}" ${attrs} title="${esc(label)}" aria-current="${current}">${tick}${icon}<span class="name">${esc(label)}</span>${meta ? `<span class="meta">${esc(meta)}</span>` : ""}</button>`;
+  const tick = check === undefined ? "" : `<span class="check ${check ? "on" : ""}" aria-hidden="true">✓</span>`;
+  const state = check ? `<span class="sr-only"> (${esc(t().done)})</span>` : "";
+  return `<button type="button" class="ex-item ${cls}" ${attrs} title="${esc(label)}" aria-current="${current}">${tick}${icon}<span class="name">${esc(label)}</span>${state}${meta ? `<span class="meta">${esc(meta)}</span>` : ""}</button>`;
 }
 
 /** Bulleted list of a module's topics. */

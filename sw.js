@@ -1,6 +1,6 @@
 // DocFinder service worker: keeps the app working offline.
 // The build fills in the cache version and the list of files, so every build gets a fresh cache.
-const CACHE = "docfinder-202612031908";
+const CACHE = "docfinder-202612041336";
 const FILES = [
   "./",
   "css/base.css",
@@ -43,7 +43,9 @@ const FILES = [
   "icons/icon.svg",
   "manifest.webmanifest",
   "content/angular.json",
+  "content/css.json",
   "content/express.json",
+  "content/html.json",
   "content/java.json",
   "content/javascript.json",
   "content/mysql.json",
@@ -51,7 +53,9 @@ const FILES = [
   "content/postgresql.json",
   "content/python.json",
   "content/react.json",
+  "content/reactnative.json",
   "content/sql.json",
+  "content/typeorm.json",
   "content/typescript.json"
 ];
 

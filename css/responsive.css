@@ -164,3 +164,41 @@
     min-height: 2.75rem;
   }
 }
+
+/* Printing a chapter: only the editor content, at full length (the screen layout scrolls inside .editor). */
+@media print {
+  html,
+  body,
+  .shell {
+    height: auto;
+  }
+  .shell,
+  .workspace {
+    display: block;
+  }
+  .titlebar,
+  .sidebar,
+  .side-backdrop,
+  .statusbar,
+  .skip-link,
+  .modes {
+    display: none !important;
+  }
+  .editor {
+    overflow: visible;
+  }
+  pre,
+  pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  pre,
+  table {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

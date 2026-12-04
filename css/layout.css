@@ -80,7 +80,7 @@
   text-overflow: ellipsis;
 }
 .crumbs .sep {
-  color: var(--faint);
+  color: var(--muted);
 }
 .spacer {
   flex: 1;

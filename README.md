@@ -14,13 +14,13 @@ _Type the name of a programming language or framework and get its documentation 
   - un esempio commentato, affiancato allo stesso codice nel linguaggio che conosci già;
   - esercizi graduati con la soluzione nascosta;
   - i link alle sezioni precise della documentazione ufficiale.
-- **Per Node.js ed Express puoi scegliere JavaScript o TypeScript**: lo stesso percorso, capitolo per capitolo, con il codice che cambia davvero (tipi delle API, dati esterni validati, errori del compilatore). I progressi restano salvati quando cambi variante.
+- **Per Node.js, Express, React Native e TypeORM puoi scegliere JavaScript o TypeScript**: lo stesso percorso, capitolo per capitolo, con il codice che cambia davvero (tipi delle API, dati esterni validati, errori del compilatore). I progressi restano salvati quando cambi variante.
 - **Avvisa sulle versioni** quando un argomento richiede una versione più recente di quella che hai scelto.
 - **Tiene traccia dei progressi**, dei preferiti e delle ricerche recenti.
 
 ### Percorsi completi
 
-Python, JavaScript, TypeScript, Java, SQL, PostgreSQL, MySQL, Node.js, Express, React, Angular.
+Python, JavaScript, TypeScript, Java, SQL, PostgreSQL, MySQL, HTML, CSS, Node.js, Express, React, Angular, React Native, TypeORM.
 
 Sono tutti manuali completi a capitoli (da 11 a 15 ciascuno), in italiano e in inglese: teoria con esempi, esercizi con soluzione, un progetto finale, un capitolo sugli errori comuni con i messaggi reali e un cheatsheet. Gli esempi di codice sono stati eseguiti per verificarli:
 
@@ -29,9 +29,12 @@ Sono tutti manuali completi a capitoli (da 11 a 15 ciascuno), in italiano e in i
 - Python con l'interprete;
 - SQL con SQLite, PostgreSQL con PostgreSQL 19, MySQL con MySQL 8.4 e 9.7;
 - React con TypeScript strict, rendering con `react-dom` e test di interazione con Vitest e Testing Library;
-- Angular con il compilatore di Angular 22 (`strictTemplates` attivo), rendering con `TestBed` e test di interazione con Vitest.
+- Angular con il compilatore di Angular 22 (`strictTemplates` attivo), rendering con `TestBed` e test di interazione con Vitest;
+- HTML e CSS con il validatore W3C (Nu Html Checker) e con il rendering di ogni esempio in un browser vero, controllando gli stili calcolati;
+- React Native (varianti JavaScript e TypeScript) in un vero progetto Expo SDK 58: ogni componente renderizzato con `jest-expo` e React Native Testing Library 14, test di interazione e di navigazione con Expo Router; la variante TypeScript anche con `tsc` 6 in modalità strict (le righe che devono fallire producono davvero l'errore indicato);
+- TypeORM 1.1 (varianti JavaScript con `EntitySchema` e TypeScript con i decoratori) su un vero database SQLite: ogni esempio eseguito, le migrazioni generate ed eseguite con la CLI, la variante TypeScript compilata con `tsc` 7 in modalità strict (le righe che devono fallire producono davvero l'errore indicato).
 
-I progetti finali di React e di Angular sono stati costruiti come applicazioni vere, in entrambe le lingue: la build non dà errori e i loro test passano. Fanno eccezione gli esempi Java, che non sono stati compilati e sono stati controllati a mano. Il README di ogni percorso spiega nel dettaglio come è stato verificato.
+I progetti finali di React, Angular, React Native e TypeORM (un'API Express per una biblioteca) sono stati costruiti come applicazioni vere, in entrambe le lingue: la build (per React Native il bundle Android con `expo export`) non dà errori e i loro test passano; i progetti HTML e CSS sono siti di più pagine validi al W3C. Fanno eccezione gli esempi Java, che non sono stati compilati e sono stati controllati a mano. Il README di ogni percorso spiega nel dettaglio come è stato verificato.
 
 ### Percorsi guidati
 

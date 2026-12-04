@@ -14,6 +14,8 @@ const LANGUAGE_COLORS = {
   swift: "#F05138",
   ruby: "#CC342D",
   sql: "#e38c00",
+  html: "#e34f26",
+  css: "#663399",
   bash: "#89e051",
   dart: "#00B4AB",
   scala: "#c22d40",
